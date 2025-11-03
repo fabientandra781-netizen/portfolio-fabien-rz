@@ -1,0 +1,207 @@
+<!-- Single-file portfolio (HTML + CSS)
+Replace images in the "images/" folder or change the src attributes.
+Save as `index.html` and open in a browser.
+-->
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Fabien Rzf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #071029 0%, #071a2a 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:var(--max-width);margin:32px auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:0 0 64px;border:2px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;font-size:1.25rem}
+    p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);backdrop-filter:blur(6px);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .intro h2{margin:0 0 8px 0;font-size:2rem}
+    .intro p{color:var(--muted);margin:0 0 16px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;background:var(--accent);color:#062022;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    /* Stats */
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:var(--glass);padding:12px;border-radius:12px;flex:1;text-align:center}
+    .stat strong{display:block;font-size:1.1rem}
+    .stat span{color:var(--muted);font-size:0.85rem}
+
+    /* Right column - featured image */
+    .feat{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .feat img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Projects grid */
+    .projects{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h3{margin:10px 0 6px 0}
+    .card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+    /* Gallery */
+    .gallery{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+
+    /* About + contact */
+    .about-contact{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:28px}
+    .about p{color:var(--muted)}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);padding:10px;border-radius:10px;color:inherit}
+    button[type=submit]{padding:10px;border-radius:10px;border:0;background:var(--accent);color:#062022;font-weight:700;cursor:pointer}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:0.9rem;padding:20px 0}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .about-contact{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:600px){
+      .projects{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .avatar{width:52px;height:52px}
+      nav a{margin-left:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar"><img src="/Image/fab.jpeg" alt="Photo de profil"></div>
+        <div>
+          <h1>Ton Nom</h1>
+          <p class="lead">Ingénieur systèmes · Administrateur · Développeur</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#projets">Projets</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="intro">
+          <h2>Bonjour, je suis <span style="color:var(--accent)">RAZAFINDRATIANA Fabien</span></h2>
+          <p>Auto-didacte depuis 2022, je suis capable de créer de créer des concéption graphique;des visuels qui pourrons améliorer votre petite entreprise.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>3+</strong><span>ans d'expérience</span></div>
+          <div class="stat"><strong>Plusieurs</strong><span>Créations</span></div>
+          <div class="stat"><strong>Montage vidéo</strong><span>Filmora</span></div>
+          <div class="stat"><strong>Licence en INFORMATIQUE</strong><span>Administration sécurité et réseau</span></div>
+        </div>
+
+        <div style="margin-top:16px" class="cta">
+          <a class="btn" href="#contact">Me contacter</a>
+          <a class="btn ghost" href="#projets">Voir mes projets</a>
+        </div>
+      </div>
+
+      <aside class="feat">
+        <img src="images/featured.jpg" alt="Projet en vedette">
+      </aside>
+    </section>
+
+    <section id="projets" class="projects" aria-label="Projets">
+      <!-- Répète les .card pour chaque projet -->
+      <article class="card">
+        <img src="" alt="Projet 1">
+        <h3>Projet 1 — Nom du projet</h3>
+        <p>Courte description du projet, technologies utilisées et rôle joué.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/project2.jpg" alt="Projet 2">
+        <h3>Projet 2 — Nom du projet</h3>
+        <p>Courte description du projet, technologies utilisées et rôle joué.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/project3.jpg" alt="Projet 3">
+        <h3>Projet 3 — Nom du projet</h3>
+        <p>Courte description du projet, technologies utilisées et rôle joué.</p>
+      </article>
+    </section>
+
+    <section id="galerie" class="gallery" aria-label="Galerie">
+      <img src="images/photo1.jpg" alt="Photo 1">
+      <img src="images/photo2.jpg" alt="Photo 2">
+      <img src="images/photo3.jpg" alt="Photo 3">
+      <img src="images/photo4.jpg" alt="Photo 4">
+    </section>
+
+    <section class="about-contact">
+      <div class="about card">
+        <h2>À propos</h2>
+        <p>Étudiant en informatique et passionné par l'administration système, je me spécialise dans l'automatisation (scripts, Ansible), le déploiement sécurisé et la maintenance d'infrastructures. J'aime résoudre les problèmes complexes et aider les équipes à gagner en productivité.</p>
+        <p>Compétences clés : Linux, Shell, Docker, Git, réseaux, monitoring, sécurité de base.</p>
+      </div>
+
+      <aside id="contact" class="card">
+        <h3>Contact</h3>
+        <!-- Formulaire simple : remplacez l'attribute action par votre script ou service (Formspree, Netlify Forms, etc.) -->
+        <form action="mailto:ton.email@example.com" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="Ton nom" required>
+          <input type="email" name="email" placeholder="Ton email" required>
+          <textarea name="message" rows="5" placeholder="Message" required></textarea>
+          <button type="submit">Envoyer</button>
+        </form>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:0.9rem">
+          <div><strong>Email :</strong> ton.email@example.com</div>
+          <div><strong>Localisation :</strong> Antananarivo, Madagascar</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Ton Nom — Créé avec ❤️
+    </footer>
+  </div>
+
+  <script>
+    // Insère l'année courante
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
